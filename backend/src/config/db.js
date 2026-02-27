@@ -9,7 +9,8 @@ const connectDB = async () => {
     console.log(`MongoDB Connected: ${conn.connection.host}`);
   } catch (error) {
     console.error(`DB Connection Error: ${error.message}`);
-    process.exit(1);
+    console.warn('RUNNING IN MOCK MODE: Database-dependent features will fail.');
+    // Proceed without exiting to allow the server to start for UI exploration
   }
 };
 

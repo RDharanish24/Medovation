@@ -1,0 +1,777 @@
+/* =========================================================
+   activities.css – Shared styles for all Relax activities
+   ========================================================= */
+
+/* ── Layout ── */
+.activity-page {
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 2rem 1.5rem 4rem;
+}
+
+.activity-hero {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1.5rem;
+}
+
+.activity-title-row {
+    display: flex;
+    align-items: center;
+    gap: 1.25rem;
+    width: 100%;
+    flex-wrap: wrap;
+}
+
+.activity-icon-lg {
+    width: 64px;
+    height: 64px;
+    border-radius: var(--radius-xl);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.activity-h1 {
+    font-size: clamp(1.4rem, 3.5vw, 2rem);
+    margin-bottom: 0.2rem;
+}
+
+.activity-subtitle {
+    color: var(--color-text-muted);
+    font-size: 0.88rem;
+}
+
+/* ── Success overlay ── */
+.activity-success {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.85rem;
+    padding: 2.5rem 2rem;
+    border-radius: var(--radius-lg);
+    background: #f0fdf4;
+    border: 1px solid #bbf7d0;
+    text-align: center;
+    width: 100%;
+}
+
+.activity-success h2 {
+    font-size: 1.6rem;
+    color: #166534;
+}
+
+.activity-success p {
+    color: var(--color-text-secondary);
+    max-width: 380px;
+}
+
+.success-actions {
+    display: flex;
+    gap: 0.75rem;
+    flex-wrap: wrap;
+    justify-content: center;
+    margin-top: 0.5rem;
+}
+
+/* ── Controls ── */
+.activity-controls {
+    display: flex;
+    justify-content: center;
+    gap: 1rem;
+    flex-wrap: wrap;
+}
+
+/* ── Step Progress dots ── */
+.step-progress {
+    display: flex;
+    gap: 0.6rem;
+    justify-content: center;
+    align-items: center;
+}
+
+.step-progress__dot {
+    width: 10px;
+    height: 10px;
+    border-radius: var(--radius-full);
+    background: var(--color-border);
+    transition: all var(--transition-normal);
+}
+
+.step-progress__dot--done {
+    background: var(--color-teal);
+    transform: scale(1.1);
+}
+
+.step-progress__dot--active {
+    background: var(--dot-color, var(--color-primary));
+    transform: scale(1.3);
+}
+
+/* ── Cycle dots (Breathing) ── */
+.cycle-progress {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.cycle-dot {
+    width: 12px;
+    height: 12px;
+    border-radius: var(--radius-full);
+    border: 2px solid rgba(255, 255, 255, 0.2);
+    transition: all var(--transition-normal);
+}
+
+.cycle-dot--done {
+    background: var(--color-teal);
+    border-color: var(--color-teal);
+}
+
+.cycle-dot--active {
+    background: var(--color-primary);
+    border-color: var(--color-primary);
+}
+
+.cycle-label {
+    color: var(--color-text-muted);
+    font-size: 0.82rem;
+    margin-left: 0.25rem;
+}
+
+/* ──────────────────────────────────────────────────────────
+   BREATHING
+   ────────────────────────────────────────────────────────── */
+
+.breath-stage {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 280px;
+    height: 280px;
+}
+
+.breath-ring {
+    position: absolute;
+    inset: 0;
+    border-radius: var(--radius-full);
+    border: 2px solid;
+}
+
+.breath-circle {
+    width: 160px;
+    height: 160px;
+    border-radius: var(--radius-full);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    z-index: 1;
+}
+
+.breath-label {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.2rem;
+    text-align: center;
+}
+
+.breath-phase {
+    font-family: var(--font-display);
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: var(--color-text-primary);
+}
+
+.breath-timer {
+    font-size: 1.5rem;
+    font-weight: 800;
+    font-family: var(--font-display);
+    color: var(--color-primary);
+}
+
+.breath-hint {
+    color: var(--color-text-secondary);
+    font-size: 0.92rem;
+    text-align: center;
+    max-width: 320px;
+    min-height: 2em;
+}
+
+.phase-guide {
+    display: flex;
+    gap: 1.5rem;
+    flex-wrap: wrap;
+    justify-content: center;
+    margin-top: 0.5rem;
+}
+
+.phase-guide__item {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.4rem 0.9rem;
+    border-radius: var(--radius-full);
+    font-size: 0.82rem;
+    color: var(--color-text-muted);
+    border: 1px solid var(--color-border);
+    transition: all var(--transition-normal);
+}
+
+.phase-guide__item--active {
+    color: var(--color-text-primary);
+    background: var(--color-surface-hover);
+    border-color: rgba(255, 255, 255, 0.3);
+}
+
+.phase-guide__dot {
+    width: 8px;
+    height: 8px;
+    border-radius: var(--radius-full);
+}
+
+.phase-guide__dur {
+    font-weight: 600;
+}
+
+/* ──────────────────────────────────────────────────────────
+   EYE EXERCISES
+   ────────────────────────────────────────────────────────── */
+
+.eye-step {
+    width: 100%;
+    padding: 1.75rem;
+    border-radius: var(--radius-xl);
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+}
+
+.eye-step__header {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding-bottom: 1rem;
+    margin-bottom: 1rem;
+    border-bottom: 1px solid;
+}
+
+.eye-step__emoji {
+    font-size: 2.5rem;
+    line-height: 1;
+}
+
+.eye-step__badge {
+    display: inline-block;
+    padding: 0.2rem 0.65rem;
+    border-radius: var(--radius-full);
+    font-size: 0.75rem;
+    font-weight: 600;
+    margin-bottom: 0.25rem;
+}
+
+.eye-step__title {
+    font-size: 1.2rem;
+    margin: 0;
+}
+
+.eye-step__duration {
+    color: var(--color-text-muted);
+    font-size: 0.82rem;
+}
+
+.eye-step__instruction {
+    color: var(--color-text-secondary);
+    line-height: 1.7;
+    margin-bottom: 0.75rem;
+}
+
+.eye-step__tip {
+    color: var(--color-text-muted);
+    font-size: 0.85rem;
+    padding: 0.75rem 1rem;
+    background: rgba(255, 255, 255, 0.04);
+    border-radius: var(--radius-md);
+    border-left: 3px solid var(--color-primary);
+    margin-bottom: 1.25rem;
+}
+
+.eye-step__widget {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.75rem;
+    margin-bottom: 1rem;
+}
+
+/* Conic ring */
+.eye-counter,
+.eye-timer {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.eye-counter__ring {
+    width: 110px;
+    height: 110px;
+    border-radius: var(--radius-full);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.eye-counter__inner {
+    width: 82px;
+    height: 82px;
+    border-radius: var(--radius-full);
+    background: var(--color-bg-start);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+.eye-counter__num {
+    font-size: 1.6rem;
+    font-weight: 800;
+    font-family: var(--font-display);
+}
+
+.eye-counter__label {
+    font-size: 0.72rem;
+    color: var(--color-text-muted);
+}
+
+.eye-step__next {
+    width: 100%;
+    justify-content: center;
+    padding: 0.8rem;
+}
+
+/* ──────────────────────────────────────────────────────────
+   MEDITATION
+   ────────────────────────────────────────────────────────── */
+
+.meditation-idle {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 0.75rem;
+    width: 100%;
+}
+
+.meditation-orb {
+    width: 120px;
+    height: 120px;
+    border-radius: var(--radius-full);
+    background: radial-gradient(circle, var(--color-primary-light), var(--color-accent-light), transparent);
+}
+
+.meditation-tagline {
+    color: var(--color-text-secondary);
+    max-width: 380px;
+    line-height: 1.7;
+}
+
+.meditation-session {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1.5rem;
+    width: 100%;
+}
+
+.med-timer-wrap {
+    position: relative;
+    width: 180px;
+    height: 180px;
+}
+
+.med-timer-svg {
+    width: 100%;
+    height: 100%;
+}
+
+.med-timer-text {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+.med-timer-time {
+    font-family: var(--font-display);
+    font-size: 2.25rem;
+    font-weight: 800;
+    color: var(--color-primary);
+}
+
+.med-timer-label {
+    font-size: 0.75rem;
+    color: var(--color-text-muted);
+}
+
+.med-cue {
+    font-size: 1rem;
+    color: var(--color-text-secondary);
+    text-align: center;
+    max-width: 400px;
+    font-style: italic;
+    min-height: 3em;
+    line-height: 1.7;
+}
+
+.med-webcam-wrap {
+    position: relative;
+    border-radius: var(--radius-xl);
+    overflow: hidden;
+    border: 2px solid var(--color-border);
+    width: 280px;
+}
+
+.med-webcam {
+    width: 100%;
+    display: block;
+    border-radius: var(--radius-xl);
+    opacity: 0.85;
+}
+
+.med-webcam-badge {
+    position: absolute;
+    top: 8px;
+    left: 8px;
+    background: rgba(0, 0, 0, 0.6);
+    backdrop-filter: blur(6px);
+    color: #4ecdc4;
+    font-size: 0.72rem;
+    font-weight: 600;
+    padding: 0.25rem 0.65rem;
+    border-radius: var(--radius-full);
+    display: flex;
+    align-items: center;
+    gap: 0.3rem;
+}
+
+/* Consent Modal */
+.modal-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.65);
+    backdrop-filter: blur(8px);
+    z-index: 1000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1rem;
+}
+
+.modal-box {
+    max-width: 440px;
+    width: 100%;
+    padding: 2.25rem 2rem;
+    border-radius: var(--radius-lg);
+    background: #fff;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.75rem;
+    box-shadow: var(--shadow-float);
+}
+
+.modal-box h2 {
+    font-size: 1.4rem;
+}
+
+.consent-list {
+    text-align: left;
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+    padding: 0.75rem 1rem;
+    background: rgba(255, 255, 255, 0.04);
+    border-radius: var(--radius-md);
+    font-size: 0.9rem;
+    color: var(--color-text-secondary);
+    width: 100%;
+}
+
+.consent-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+    width: 100%;
+    margin-top: 0.25rem;
+}
+
+/* ──────────────────────────────────────────────────────────
+   PMR
+   ────────────────────────────────────────────────────────── */
+
+.pmr-intro {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 0.75rem;
+    width: 100%;
+}
+
+.pmr-desc {
+    color: var(--color-text-secondary);
+    max-width: 480px;
+    line-height: 1.7;
+}
+
+.pmr-group-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+    gap: 0.5rem;
+    width: 100%;
+    margin-top: 0.5rem;
+}
+
+.pmr-group-chip {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.45rem 0.75rem;
+    border-radius: var(--radius-md);
+    font-size: 0.82rem;
+    color: var(--color-text-secondary);
+}
+
+.pmr-active {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1.25rem;
+    width: 100%;
+}
+
+.pmr-progress-bar {
+    width: 100%;
+    height: 6px;
+    background: var(--color-border);
+    border-radius: var(--radius-full);
+    overflow: hidden;
+}
+
+.pmr-progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #6c8fff, #b67cff);
+    border-radius: var(--radius-full);
+    transition: width var(--transition-slow);
+}
+
+.pmr-progress-label {
+    color: var(--color-text-muted);
+    font-size: 0.88rem;
+    align-self: flex-start;
+}
+
+.pmr-card {
+    width: 100%;
+    padding: 2rem;
+    border-radius: var(--radius-xl);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 0.75rem;
+}
+
+.pmr-card__emoji {
+    font-size: 3rem;
+    line-height: 1;
+}
+
+.pmr-card__name {
+    font-size: 1.4rem;
+}
+
+.pmr-card__instruction {
+    color: var(--color-text-secondary);
+    max-width: 400px;
+    line-height: 1.7;
+}
+
+.pmr-phase-tag {
+    display: inline-block;
+    padding: 0.35rem 1.1rem;
+    border-radius: var(--radius-full);
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+}
+
+.pmr-phase-hint {
+    color: var(--color-text-muted);
+    font-size: 0.88rem;
+    font-style: italic;
+}
+
+.pmr-timer-wrap {
+    position: relative;
+    width: 130px;
+    height: 130px;
+}
+
+.pmr-timer-svg {
+    width: 100%;
+    height: 100%;
+}
+
+.pmr-timer-inner {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--font-display);
+    font-size: 2rem;
+    font-weight: 800;
+}
+
+/* ──────────────────────────────────────────────────────────
+   GROUNDING
+   ────────────────────────────────────────────────────────── */
+
+.grounding-card {
+    width: 100%;
+    padding: 2rem;
+    border-radius: var(--radius-xl);
+}
+
+.ground-header {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 1.25rem;
+    flex-wrap: wrap;
+}
+
+.ground-count {
+    width: 50px;
+    height: 50px;
+    border-radius: var(--radius-full);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--font-display);
+    font-size: 1.5rem;
+    font-weight: 800;
+    flex-shrink: 0;
+}
+
+.ground-emoji {
+    font-size: 2rem;
+}
+
+.ground-title {
+    font-size: 1.2rem;
+    margin-bottom: 0.15rem;
+}
+
+.ground-prompt {
+    color: var(--color-text-muted);
+    font-size: 0.85rem;
+}
+
+.ground-inputs {
+    display: flex;
+    flex-direction: column;
+    gap: 0.65rem;
+}
+
+.ground-input-wrap {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+.ground-input-label {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 1rem;
+    width: 22px;
+    text-align: center;
+    flex-shrink: 0;
+}
+
+.ground-input {
+    flex: 1;
+    background: #fff;
+    border: 1.5px solid var(--color-border);
+    border-radius: var(--radius-md);
+    padding: 0.65rem 1rem;
+    color: var(--color-text-primary);
+    font-family: var(--font-body);
+    font-size: 0.95rem;
+    outline: none;
+    transition: border-color var(--transition-fast), box-shadow var(--transition-fast);
+}
+
+.ground-input:focus {
+    border-color: var(--focus-color, var(--color-primary));
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--focus-color, var(--color-primary)) 20%, transparent);
+}
+
+.ground-input::placeholder {
+    color: var(--color-text-muted);
+}
+
+.ground-summary {
+    width: 100%;
+    padding: 1.25rem 1.5rem;
+    border-radius: var(--radius-lg);
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+    text-align: left;
+    margin-top: 0.5rem;
+}
+
+.ground-summary__row {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+.ground-summary__emoji {
+    font-size: 1.2rem;
+}
+
+.ground-summary__items {
+    font-size: 0.88rem;
+    font-weight: 500;
+}
+
+/* Responsive */
+@media (max-width: 640px) {
+    .activity-page {
+        padding: 1.25rem 1rem 3rem;
+    }
+
+    .breath-stage {
+        width: 220px;
+        height: 220px;
+    }
+
+    .breath-circle {
+        width: 130px;
+        height: 130px;
+    }
+
+    .pmr-group-grid {
+        grid-template-columns: 1fr 1fr;
+    }
+}

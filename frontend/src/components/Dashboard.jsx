@@ -1,4 +1,5 @@
 import { useState, useEffect } from 'react';
+import { useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
 import HealthForm from './HealthForm';
 import HealthScoreCard from './HealthScoreCard';
@@ -78,6 +79,7 @@ const StatChip = ({ icon, label, value, sub, color, cls, spark }) => (
 /* ── Dashboard ─────────────────────────────────────────────── */
 const Dashboard = () => {
   const { user, logout } = useAuth();
+  const navigate = useNavigate();
 
   const [tab, setTab] = useState('health');
   const [result, setResult] = useState(null);
@@ -156,7 +158,7 @@ const Dashboard = () => {
     { label: 'BP Sys', value: 120, color: 'var(--cyan)' },
     { label: 'Temp', value: 32, color: 'var(--amber)' },
     { label: 'BMI', value: 46, color: 'var(--violet)' },
-    { label: 'Sleep', value: 64, color: 'var(--green)' },
+    { label: 'Sleep', value: 64, color: 'var(--orange)' },
     { label: 'Activity', value: 60, color: 'var(--cyan)' }
   ];
 
@@ -184,6 +186,16 @@ const Dashboard = () => {
           <button className={tab === 'chat' ? 'nav-btn active' : 'nav-btn'}
             onClick={() => setTab('chat')}>
             🤖 AI Chat
+          </button>
+
+          <button className="nav-btn"
+            onClick={() => navigate('/relax')}>
+            🧘 Relax
+          </button>
+
+          <button className="nav-btn"
+            onClick={() => navigate('/wearables')}>
+            ⌚ Wearables
           </button>
         </nav>
 
@@ -257,7 +269,7 @@ const Dashboard = () => {
                     Bar
                   </button>
 
-                  
+
                 </div>
 
                 {chartTab === 'bar'
