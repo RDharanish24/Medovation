@@ -142,7 +142,7 @@ const Dashboard = () => {
 
   const barData = lastData ? [
     { label: 'HR', value: lastData.heartRate || 0, color: 'var(--red)' },
-    { label: 'BP Sys', value: lastData.bpSystolic || 0, color: 'var(--cyan)' },
+    { label: 'BP Sys', value: lastData.bpSystolic || 0, color: 'var(--blue)' },
     {
       label: 'Temp',
       value: lastData.temperature
@@ -151,15 +151,15 @@ const Dashboard = () => {
       color: 'var(--amber)'
     },
     { label: 'BMI', value: lastData.bmi ? Math.round(lastData.bmi * 2) : 0, color: 'var(--violet)' },
-    { label: 'Sleep', value: (lastData.sleepHours || 0) * 8, color: 'var(--green)' },
-    { label: 'Activity', value: activityPct[lastData.activityLevel] || 0, color: 'var(--cyan)' }
+    { label: 'Sleep', value: (lastData.sleepHours || 0) * 8, color: 'var(--yellow)' },
+    { label: 'Activity', value: activityPct[lastData.activityLevel] || 0, color: 'var(--green)' }
   ] : [
     { label: 'HR', value: 72, color: 'var(--red)' },
-    { label: 'BP Sys', value: 120, color: 'var(--cyan)' },
+    { label: 'BP Sys', value: 120, color: 'var(--blue)' },
     { label: 'Temp', value: 32, color: 'var(--amber)' },
     { label: 'BMI', value: 46, color: 'var(--violet)' },
-    { label: 'Sleep', value: 64, color: 'var(--orange)' },
-    { label: 'Activity', value: 60, color: 'var(--cyan)' }
+    { label: 'Sleep', value: 64, color: 'var(--yellow)' },
+    { label: 'Activity', value: 60, color: 'var(--green)' }
   ];
 
   return (
